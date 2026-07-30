@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "veilfox"
+version = "0.5.1"
+description = "Anti-detect browser based on a patched Firefox fork with C++ level fingerprint interception"
+readme = "README.md"
+license = {text = "MPL-2.0"}
+requires-python = ">=3.10"
+authors = [
+    {name = "VeilFox Contributors"},
+]
+keywords = ["anti-detect", "browser", "fingerprint", "firefox", "scraping", "automation", "juggler"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet :: WWW/HTTP :: Browsers",
+]
+dependencies = [
+    "playwright>=1.40.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+veilfox = "veilfox.cli:main"
+
+[project.urls]
+"Homepage" = "https://github.com/gatsby-sec/veilfox"
+"Repository" = "https://github.com/gatsby-sec/veilfox"
+
+[tool.setuptools.packages.find]
+include = ["veilfox*"]
+
+[tool.setuptools.package-data]
+veilfox = ["data/*.json"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
